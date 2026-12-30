@@ -54,14 +54,17 @@ missing data, founder freqencies, sample size ranges,
 
     ℹ example.gen: simulating.
     ℹ example.gen: training.
-    ✔ example.gen: trained in 10 min 2 s (1846 steps; kept the best network, loss
-      0.439).
+    ✔ example.gen: trained in 10 min 3 s (1504 steps; kept the best network, loss
+      0.461).
 
-    Warning in NeuralNe::estimate_ne(): example.gen: training reached max_time while it was still improving: the
-    estimate may be less precise than it could be, so allow more
+    Warning in NeuralNe::estimate_ne(): example.gen: training reached max_time before its loss levelled off: allowing
+    more may make the estimate more precise
 
 ![Simple example with Ne=100, S=50, L=200
 (SNPs)](figures/test_plot-1.png)
+
+![Posterior for Simple example with Ne=100, S=50, L=200
+(SNPs)](figures/test_plot2-1.png)
 
 compare with OneSamp and LDNe
 
