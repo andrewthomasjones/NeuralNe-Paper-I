@@ -30,13 +30,13 @@ if (length(missing_pkgs) > 0) {
 }
 
 #LATEST VERSION OF NeuralNe
-pkgs2 <- c("andrewthomasjones/neuralne")
+pkgs2 <- c("andrewthomasjones/NeuralNe")
 missing_pkgs2 <- pkgs2[!vapply(pkgs2, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs2) > 0) {
   pak::pkg_install(pkgs2)
 }
 
-neuralne::install_neuralne()
+NeuralNe::install_neuralne(version = "0.1.0a1", ask = FALSE)
 ```
 
 # Neural posterior estimation of contemporary genetic effective population size ($N_{e}$)
@@ -94,6 +94,16 @@ missing data, founder freqencies, sample size ranges,
 ### Neural Network Training and Performance
 
 ### Simulated Single Sample Data
+
+```{r}
+#| label: test_plot
+#| echo: false
+#| fig-cap: "Simple example"
+
+NeuralNe::estimate_ne("xc.gen", max_time = 600)
+
+ggplot2::
+```
 
 compare with OneSamp and LDNe
 
