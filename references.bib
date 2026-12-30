@@ -1,0 +1,754 @@
+% references.bib: the one bibliography of the paper and of the NeuralNe packages.
+%
+% Conventions:
+%   - Key AuthorYear (smith2020; add a, b for clashes).
+%   - Full author list, title, journal/booktitle, year, volume, number, pages, doi.
+%   - The fields below are for the packages' own checks. BibTeX ignores them, so they never print
+%     in the paper. Please keep them when editing an entry; a new entry can do without them.
+%       file     = where the maintainer keeps the paper (the files are not in any public repository)
+%       held     = which version that is (publisher's PDF, preprint, accepted manuscript)
+%       citedfor = {<file>: <what for>; ...}: the package files that cite it
+%       read     = {<date>: <parts read, and what they say>}
+%       origin   = {credited by <key> | program | not cited} (left out for a source in its own right)
+%   - Do not use `note` for remarks: it prints in the paper.
+%   - This file is public: nothing private in any field or comment.
+%
+% Details were checked against Crossref on 2026-12-29 (hong2024: OpenAlex).
+
+@article{crow1988,
+  author  = {Crow, James F. and Denniston, Carter},
+  title   = {Inbreeding and variance effective population numbers},
+  journal = {Evolution},
+  year    = {1988},
+  volume  = {42},
+  number  = {3},
+  pages   = {482--495},
+  doi     = {10.1111/j.1558-5646.1988.tb04154.x},
+  citedfor = {simulate/wright_fisher.py: the original of the formula for Ne from a pedigree, without the 0.5 (eq. 2)},
+  read    = {2026-12-29: eq. 2 gives (kN - 2)/(k - 1 + Vk/k), which they show holds for separate sexes too (eq. 2''); the original of Waples 2006 eq. 11, which adds the 0.5},
+  held    = {Publisher's PDF},
+  file    = {literature/crow1988.pdf}
+}
+
+@article{haller2019,
+  author  = {Haller, Benjamin C. and Galloway, Jared and Kelleher, Jerome and Messer, Philipp W. and Ralph, Peter L.},
+  title   = {Tree-sequence recording in {SLiM} opens new horizons for forward-time simulation of whole genomes},
+  journal = {Molecular Ecology Resources},
+  year    = {2019},
+  volume  = {19},
+  number  = {2},
+  pages   = {552--566},
+  doi     = {10.1111/1755-0998.12968},
+  citedfor = {simulate/linkage.py: context: the forward-time equivalent of simulating only the sampled genomes},
+  read    = {2026-12-29: recording genealogies forwards, then recapitation by the coalescent, as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/haller2019.pdf}
+}
+
+@article{hill1981,
+  author  = {Hill, William G.},
+  title   = {Estimation of effective population size from data on linkage disequilibrium},
+  journal = {Genetical Research},
+  year    = {1981},
+  volume  = {38},
+  number  = {3},
+  pages   = {209--216},
+  doi     = {10.1017/s0016672300020553},
+  file    = {literature/hill1981.pdf},
+  citedfor = {nets/model.py: subtracting 1/S, the r^2 that sampling alone gives, to leave the part that shows Ne (eq. 1 to 3)},
+  read    = {2026-12-29: eq. 1 to 3 (n individuals or n chromosomes); it credits eq. 1 to Weir and Hill 1980}
+}
+
+@article{hong2024,
+  author  = {Hong, Aaron and Cheek, Rebecca G. and De Silva, Suhashi Nihara and Mukherjee, Kingshuk and Yooseph, Isha and Oliva, Marco and Heim, Mark and Funk, W. Chris and Tallmon, David and Boucher, Christina},
+  title   = {{ONeSAMP} 3.0: estimation of effective population size via single nucleotide polymorphism data from one population},
+  journal = {G3: Genes, Genomes, Genetics},
+  year    = {2024},
+  volume  = {14},
+  number  = {10},
+  pages   = {jkae153},
+  doi     = {10.1093/g3journal/jkae153},
+  citedfor = {nets/config.py: the five summary statistics fixed in the network (eq. 1 to 5);
+              nets/model.py: the five summary statistics fixed in the network (eq. 1 to 5), with our differences listed;
+              simulate/wright_fisher.py: the simulation model},
+  read    = {2026-12-29: the statistics (eq. 1 to 5), with our differences listed in ScalarBranch; two sexes in equal numbers, theta and duration priors, coalescent allele frequencies: all as cited. Its byline prints 'Chris W. Funk'},
+  held    = {Publisher's PDF},
+  file    = {literature/hong2024.pdf}
+}
+
+@article{jones2016,
+  author  = {Jones, Andrew T. and Ovenden, Jennifer R. and Wang, You-Gan},
+  title   = {Improved confidence intervals for the linkage disequilibrium method for estimating effective population size},
+  journal = {Heredity},
+  year    = {2016},
+  volume  = {117},
+  number  = {4},
+  pages   = {217--223},
+  doi     = {10.1038/hdy.2016.19},
+  citedfor = {estimators/ldne.py: the LDNe_CI code's interval variants, and the 0.84 correction of the jackknife standard error},
+  read    = {2026-12-29: the 0.84 correction of the jackknife standard error: as cited. Not the source for realized Ne as the target (waples2009) or for its eq. 5 (waples2006, eq. 11)},
+  held    = {Publisher's PDF},
+  file    = {literature/jones2016.pdf}
+}
+
+@article{jorde2007,
+  author  = {Jorde, Per Erik and Ryman, Nils},
+  title   = {Unbiased estimator for genetic drift and effective population size},
+  journal = {Genetics},
+  year    = {2007},
+  volume  = {177},
+  number  = {2},
+  pages   = {927--935},
+  doi     = {10.1534/genetics.107.075481},
+  citedfor = {nets/config.py: the drift feature (Fs, eq. 9);
+              nets/model.py: the drift feature (Fs, eq. 9; for plan II Fs', eq. 13), with how ours differs;
+              simulate/wright_fisher.py: sampling plans I and II},
+  read    = {2026-12-29: plans I and II as cited; Fs is eq. 9, with denominator z(1-z): as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/jorde2007.pdf}
+}
+
+@article{nei1981,
+  author  = {Nei, Masatoshi and Tajima, Fumio},
+  title   = {Genetic drift and estimation of effective population size},
+  journal = {Genetics},
+  year    = {1981},
+  volume  = {98},
+  number  = {3},
+  pages   = {625--640},
+  doi     = {10.1093/genetics/98.3.625},
+  citedfor = {datacheck.py: the temporal statistic, their F_b (eq. 13);
+              nets/model.py: what sampling alone adds to that statistic (eq. 14);
+              simulate/wright_fisher.py: sampling plans I and II},
+  read    = {2026-12-29: its sampling schemes I and II, as cited; the statistic in datacheck.py is its F_b (eq. 13), as the comment says},
+  held    = {Publisher's PDF},
+  file    = {literature/nei1981.pdf}
+}
+
+@article{reeves2016,
+  author  = {Reeves, Patrick A. and Bowker, Cheryl L. and Fettig, Christa E. and Tembrock, Luke R. and Richards, Christopher M.},
+  title   = {Effect of error and missing data on population structure inference using microsatellite data},
+  journal = {bioRxiv},
+  year    = {2016},
+  doi     = {10.1101/080630},
+  file    = {literature/reeves2016.pdf},
+  citedfor = {simulate/missingness.py: missing genotypes cluster in individuals and loci},
+  read    = {2026-12-29: poor DNA clusters gaps in individuals, poor PCR in loci, as cited},
+  held    = {Preprint}
+}
+
+@article{rousset2008,
+  author  = {Rousset, Fran{\c{c}}ois},
+  title   = {genepop'007: a complete re-implementation of the genepop software for {Windows} and {Linux}},
+  journal = {Molecular Ecology Resources},
+  year    = {2008},
+  volume  = {8},
+  number  = {1},
+  pages   = {103--106},
+  doi     = {10.1111/j.1471-8286.2007.01931.x},
+  citedfor = {io/genepop.py: the GENEPOP program},
+  read    = {2026-12-29: describes the program and says the input format is unchanged from earlier versions, 2- and 3-digit alleles now recognised by themselves; it does not lay the format out, so the comment now cites it for the program},
+  held    = {Publisher's PDF},
+  file    = {literature/rousset2008.pdf}
+}
+
+@article{tallmon2004,
+  author  = {Tallmon, David A. and Luikart, Gordon and Beaumont, Mark A.},
+  title   = {Comparative evaluation of a new effective population size estimator based on approximate {Bayesian} computation},
+  journal = {Genetics},
+  year    = {2004},
+  volume  = {167},
+  number  = {2},
+  pages   = {977--988},
+  doi     = {10.1534/genetics.103.026146},
+  citedfor = {simulate/wright_fisher.py: the simulation model},
+  read    = {2026-12-29: individual-based Wright-Fisher model with two allogamous sexes in equal numbers, founders from a Dirichlet or the coalescent: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/tallmon2004.pdf}
+}
+
+@article{tallmon2008,
+  author  = {Tallmon, David A. and Koyuk, Ally and Luikart, Gordon and Beaumont, Mark A.},
+  title   = {{ONeSAMP}: a program to estimate effective population size using approximate {Bayesian} computation},
+  journal = {Molecular Ecology Resources},
+  year    = {2008},
+  volume  = {8},
+  number  = {2},
+  pages   = {299--301},
+  doi     = {10.1111/j.1471-8286.2007.01997.x},
+  citedfor = {simulate/microsat.py: the microsatellite model;
+              simulate/wright_fisher.py: the microsatellite model},
+  read    = {2026-12-29: theta from U(2, 12), 2 to 8 generations: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/tallmon2008.pdf}
+}
+
+@article{vanraden2008,
+  author  = {VanRaden, Paul M.},
+  title   = {Efficient methods to compute genomic predictions},
+  journal = {Journal of Dairy Science},
+  year    = {2008},
+  volume  = {91},
+  number  = {11},
+  pages   = {4414--4423},
+  doi     = {10.3168/jds.2007-0980},
+  citedfor = {datacheck.py: the genomic relationship between individuals (method 2);
+              nets/model.py: the genomic relationship between individuals (method 2)},
+  read    = {2026-12-29: the second method for G, each marker weighted by the reciprocal of its expected variance 2p(1-p): as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/vanraden2008.pdf}
+}
+
+@article{wakeley2012,
+  author  = {Wakeley, John and King, L{\'e}andra and Low, Bobbi S. and Ramachandran, Sohini},
+  title   = {Gene genealogies within a fixed pedigree, and the robustness of {Kingman's} coalescent},
+  journal = {Genetics},
+  year    = {2012},
+  volume  = {190},
+  number  = {4},
+  pages   = {1433--1445},
+  doi     = {10.1534/genetics.111.135574},
+  citedfor = {simulate/linkage.py: simulating only the sampled genomes through a pedigree},
+  read    = {2026-12-29: lineages of the sampled genomes traced back through one fixed pedigree of two sexes, by Mendelian transmission; no recombination within a locus and free recombination between loci, so crossing over is not from this paper: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/wakeley2012.pdf}
+}
+
+@article{wang2024,
+  author  = {Wang, Zijian and Hasenauer, Jan and Sch{\"a}lte, Yannik},
+  title   = {Missing data in amortized simulation-based neural posterior estimation},
+  journal = {PLOS Computational Biology},
+  year    = {2024},
+  volume  = {20},
+  number  = {6},
+  pages   = {e1012184},
+  doi     = {10.1371/journal.pcbi.1012184},
+  file    = {literature/wang2024.pdf},
+  citedfor = {simulate/missingness.py: training on simulations with missing data},
+  read    = {2026-12-29: section 2.3 trains on simulations with masks drawn from a prior on missingness, as cited}
+}
+
+@article{waples1989,
+  author  = {Waples, Robin S.},
+  title   = {A generalized approach for estimating effective population size from temporal changes in allele frequency},
+  journal = {Genetics},
+  year    = {1989},
+  volume  = {121},
+  number  = {2},
+  pages   = {379--391},
+  doi     = {10.1093/genetics/121.2.379},
+  citedfor = {nets/model.py: what sampling alone adds to the change in allele frequency, 1/(2S0) + 1/(2St), given there for Fc;
+              simulate/wright_fisher.py: sampling plans I and II (Fig. 1)},
+  read    = {2026-12-29: Fig. 1 and the independent binomial draw of plan II: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples1989.pdf}
+}
+
+@article{waples2005,
+  author  = {Waples, Robin S.},
+  title   = {Genetic estimates of contemporary effective population size: to what time periods do the estimates apply?},
+  journal = {Molecular Ecology},
+  year    = {2005},
+  volume  = {14},
+  number  = {11},
+  pages   = {3335--3352},
+  doi     = {10.1111/j.1365-294X.2005.02673.x},
+  citedfor = {simulate/wright_fisher.py: which generations an estimate refers to when Ne changes, and that a generation's drift goes by its number of offspring},
+  read    = {2026-12-29: samples from generations 0 and t estimate the harmonic mean Ne of generations 0 to t-1 (eq. 8), and the variance effective size goes by the number of progeny (result 1): as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2005.pdf}
+}
+
+@article{waples2006,
+  author  = {Waples, Robin S.},
+  title   = {A bias correction for estimates of effective population size based on linkage disequilibrium at unlinked gene loci*},
+  journal = {Conservation Genetics},
+  year    = {2006},
+  volume  = {7},
+  number  = {2},
+  pages   = {167--184},
+  doi     = {10.1007/s10592-005-9100-y},
+  citedfor = {estimators/ldne.py: expected r^2 from sampling and Ne from what remains (Table 2); the parametric interval (eq. 12);
+              simulate/wright_fisher.py: Ne from a pedigree, with the 0.5 (eq. 11);
+              tests/test_simulate_wright_fisher.py: Ne from a pedigree (eq. 11), and Ne from r^2},
+  read    = {2026-12-29: Table 2 gives the constants in ldne.py for S of 30 or more and below 30; eqs 9 to 11 add 0.5 because the ideal population allows selfing: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2006.pdf}
+}
+
+@article{waples2009,
+  author  = {Waples, Robin S. and Faulkner, James R.},
+  title   = {Modelling evolutionary processes in small populations: not as ideal as you think},
+  journal = {Molecular Ecology},
+  year    = {2009},
+  volume  = {18},
+  number  = {9},
+  pages   = {1834--1847},
+  doi     = {10.1111/j.1365-294x.2009.04157.x},
+  citedfor = {simulate/wright_fisher.py: realized, not nominal, Ne as the target;
+              tests/test_simulate_wright_fisher.py: realized, not nominal, Ne as the target},
+  read    = {2026-12-29: realized Ne varies at random around N, with variance about N/2, and simulation-based methods estimate the realized value: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2009.pdf}
+}
+
+@article{waples2011,
+  author  = {Waples, Robin S. and England, Phillip R.},
+  title   = {Estimating contemporary effective population size on the basis of linkage disequilibrium in the face of migration},
+  journal = {Genetics},
+  year    = {2011},
+  volume  = {189},
+  number  = {2},
+  pages   = {633--644},
+  doi     = {10.1534/genetics.111.132233},
+  citedfor = {simulate/wright_fisher.py: divergent migrants create mixture LD; not offered to users},
+  read    = {2026-12-29: a pulse of strongly divergent migrants creates mixture LD and lowers the estimate (Fig. 6): as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2011.pdf}
+}
+
+@article{waples2016,
+  author  = {Waples, Ryan K. and Larson, Wesley A. and Waples, Robin S.},
+  title   = {Estimating contemporary effective population size in non-model species using linkage disequilibrium across thousands of loci},
+  journal = {Heredity},
+  year    = {2016},
+  volume  = {117},
+  number  = {4},
+  pages   = {233--240},
+  doi     = {10.1038/hdy.2016.60},
+  citedfor = {simulate/linkage.py: the effect of linkage on LD estimates (eq. 1a);
+              tests/test_simulate_linkage.py: the effect of linkage on LD estimates (eq. 1a)},
+  read    = {2026-12-29: eq. 1a, R^2 0.97, 2 to 64 chromosomes, loci placed at random on 100 cM: as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2016.pdf}
+}
+
+@article{waples2022,
+  author  = {Waples, Robin S. and Waples, Ryan K. and Ward, Eric J.},
+  title   = {Pseudoreplication in genomic-scale data sets},
+  journal = {Molecular Ecology Resources},
+  year    = {2022},
+  volume  = {22},
+  number  = {2},
+  pages   = {503--518},
+  doi     = {10.1111/1755-0998.13482},
+  citedfor = {simulate/linkage.py: simulating linked loci through a pedigree},
+  read    = {2026-12-29: msprime and SLiM with the sampled genes traced through a fixed population pedigree, as cited},
+  held    = {Author's manuscript (PMC)},
+  file    = {literature/waples2022.pdf}
+}
+
+@article{waples2024,
+  author  = {Waples, Robin S.},
+  title   = {Practical application of the linkage disequilibrium method for estimating contemporary effective population size: a review},
+  journal = {Molecular Ecology Resources},
+  year    = {2024},
+  volume  = {24},
+  number  = {1},
+  pages   = {e13879},
+  doi     = {10.1111/1755-0998.13879},
+  read    = {2026-12-29: section 3.1.5 is the migration section (drift and mixture LD), as cited},
+  origin  = {not cited},
+  held    = {No longer cited (waples2011 is, directly); was in simulate/wright_fisher.py for migration. Publisher's PDF},
+  file    = {literature/waples2024.pdf}
+}
+
+@article{waples2026,
+  author  = {Waples, Robin S.},
+  title   = {Combining multiple genetic estimates of {Ne}},
+  journal = {Molecular Ecology Resources},
+  year    = {2026},
+  volume  = {26},
+  number  = {3},
+  pages   = {e70114},
+  doi     = {10.1111/1755-0998.70114},
+  citedfor = {estimators/base.py: estimates of 1/Ne are roughly normal (section 1);
+              estimators/ldne.py: combining estimates on the 1/Ne scale, keeping the sign},
+  read    = {2026-12-29: estimates are combined on the 1/Ne scale, near normal even when Ne is infinite, as cited; keeping negative values is argued in waples2024, section 3.1.10 and Box 1},
+  held    = {Publisher's PDF},
+  file    = {literature/waples2026.pdf}
+}
+
+@article{yi2022,
+  author  = {Yi, Xueling and Latch, Emily K.},
+  title   = {Nonrandom missing data can bias principal component analysis inference of population genetic structure},
+  journal = {Molecular Ecology Resources},
+  year    = {2022},
+  volume  = {22},
+  number  = {2},
+  pages   = {602--611},
+  doi     = {10.1111/1755-0998.13498},
+  citedfor = {simulate/missingness.py: missing genotypes cluster in individuals},
+  read    = {2026-12-29: missing genotypes concentrated in individuals with poor DNA; nothing on loci, for which Reeves et al. 2016 is the source: as cited, with it},
+  held    = {Publisher's PDF},
+  file    = {literature/yi2021.pdf}
+}
+
+@article{ohta1973,
+  author  = {Ohta, Tomoko and Kimura, Motoo},
+  title   = {A model of mutation appropriate to estimate the number of electrophoretically detectable alleles in a finite population},
+  journal = {Genetical Research},
+  year    = {1973},
+  volume  = {22},
+  number  = {2},
+  pages   = {201--204},
+  doi     = {10.1017/s0016672300012994},
+  citedfor = {simulate/microsat.py: the stepwise mutation model;
+              tests/test_simulate_microsat.py: expected heterozygosity under stepwise mutation (from eq. 7)},
+  read    = {2026-12-29: eq. 7 gives an effective number of alleles sqrt(1 + 8 Ne v), so He = 1 - 1/sqrt(1 + 2 theta) with theta = 4 Ne v: as cited},
+  held    = {Publisher's PDF, from Cambridge},
+  file    = {literature/ohta1973.pdf}
+}
+
+@article{waples2010,
+  author  = {Waples, Robin S. and Do, Chi},
+  title   = {Linkage disequilibrium estimates of contemporary {Ne} using highly variable genetic markers: a largely untapped resource for applied conservation and evolution},
+  journal = {Evolutionary Applications},
+  year    = {2010},
+  volume  = {3},
+  number  = {3},
+  pages   = {244--262},
+  doi     = {10.1111/j.1752-4571.2009.00104.x},
+  citedfor = {datacheck.py: the allele-frequency cut-off of 0.02, theirs for samples over 25;
+              tests/test_simulate_wright_fisher.py: rare alleles bias LD estimates upwards},
+  read    = {2026-12-29: low-frequency alleles bias estimates upwards, with little or no bias at Pcrit of 0.05 or more: as cited; their rule of thumb is Pcrit = 0.02 for S > 25, and between 1/(2S) and 1/S for smaller samples},
+  held    = {Publisher's PDF, open access from PubMed Central},
+  file    = {literature/waples2010.pdf}
+}
+
+@manual{neestimator2017,
+  author  = {Do, Chi and others},
+  title   = {{NeEstimator} V2.1: documents shipped with the program ("Ne Calculations", "On {Burrows} coefficients", "Implementation of Jackknife Process on Samples", and the help file)},
+  year    = {2017},
+  citedfor = {estimators/ldne.py: the LD method's rules, with the places where ours differs},
+  read    = {2026-12-29: the LD parts: weights (eq. 1.4), S/(S-1) factor, 0.84 factor and missing-data reweighting (eq. 1.11) as cited; the help file gives three default Pcrit values (0.05, 0.02, 0.01)},
+  origin  = {program},
+  held    = {Author and year are the program's, from the help file (the three notes are unsigned)},
+  file    = {literature/neestimator-necalcul.pdf; literature/neestimator-burrows.pdf; literature/neestimator-jackknife.pdf; literature/neestimator-help.pdf}
+}
+
+@misc{ldneci,
+  author  = {Jones, Andrew T.},
+  title   = {{LDNe\_CI}: R code for confidence intervals of the linkage disequilibrium method},
+  year    = {2017},
+  url     = {https://github.com/andrewthomasjones/LDNe_CI},
+  citedfor = {estimators/ldne.py: three interval variants, cited as jones2016},
+  read    = {2026-12-29: Chijackknife, Normjackknife, LDjackknife, nprime and jackfun do what the ports do},
+  origin  = {program},
+  held    = {The code of jones2016, which is what to cite for it. Used in estimators/ldne.py: three interval variants ported from R/MainCI.R (commit ee3aa52)},
+  file    = {literature/ldne-ci-MainCI.R}
+}
+
+@article{peel2013,
+  author  = {Peel, D. and Waples, R. S. and Macbeth, G. M. and Do, C. and Ovenden, J. R.},
+  title   = {Accounting for missing data in the estimation of contemporary genetic effective population size ({Ne})},
+  journal = {Molecular Ecology Resources},
+  year    = {2013},
+  volume  = {13},
+  number  = {2},
+  pages   = {243--253},
+  doi     = {10.1111/1755-0998.12049},
+  citedfor = {estimators/ldne.py: the reweighting for missing data (estimator E, eq. A3)},
+  read    = {2026-12-29: its best estimator, E, weights each pair by n s^2 / (s + 3 Ne)^2 (eq. A3), with Ne first estimated using weights n s^2 (estimator D), as the code does},
+  held    = {Publisher's PDF (early view, 2012)},
+  file    = {literature/peel2012.pdf}
+}
+
+@article{do2014,
+  author  = {Do, C. and Waples, R. S. and Peel, D. and Macbeth, G. M. and Tillett, B. J. and Ovenden, J. R.},
+  title   = {{NeEstimator} v2: re-implementation of software for the estimation of contemporary effective population size ({Ne}) from genetic data},
+  journal = {Molecular Ecology Resources},
+  year    = {2014},
+  volume  = {14},
+  number  = {1},
+  pages   = {209--214},
+  doi     = {10.1111/1755-0998.12157},
+  citedfor = {estimators/ldne.py: NeEstimator itself;
+              stats.py: negative estimates reported as infinity},
+  read    = {2026-12-29: describes the program; missing data as in peel2013; by default results for Pcrit of 0.01, 0.02 and 0.05 and for all alleles},
+  held    = {Accepted manuscript (2013), titled 'NeEstimator v2.0'},
+  file    = {literature/do2013.pdf}
+}
+
+@article{min2026,
+  author  = {Min, Jiseon and Ning, Yuxin and Pope, Nathaniel S. and Baumdicker, Franz and Kern, Andrew D.},
+  title   = {Neural posterior estimation for population genetics},
+  journal = {Genetics},
+  year    = {2026},
+  volume  = {233},
+  number  = {3},
+  pages   = {iyag107},
+  doi     = {10.1093/genetics/iyag107},
+  citedfor = {__init__.py: neural posterior estimation in population genetics;
+              nets/model.py: one of the main inspirations for the network's code and architecture, with what is shared and what differs},
+  read    = {2026-12-29: a network that learns features (or fixed summary statistics) feeds a conditional density estimator, trained together on simulations from the prior by minimising the negative log posterior density. Theirs is a normalizing flow (masked autoregressive, splines) after a CNN, RNN or SPIDNA; ours is a mixture of normals after branches built on LD, drift and kinship. Their methods come from Papamakarios and Murray 2016, Lueckmann et al. 2017 and Greenberg et al. 2019},
+  held    = {Publisher's PDF},
+  file    = {literature/iyag107.pdf}
+}
+
+@article{nei1978,
+  author  = {Nei, Masatoshi},
+  title   = {Estimation of average heterozygosity and genetic distance from a small number of individuals},
+  journal = {Genetics},
+  year    = {1978},
+  volume  = {89},
+  number  = {3},
+  pages   = {583--590},
+  doi     = {10.1093/genetics/89.3.583},
+  citedfor = {datacheck.py: unbiased expected heterozygosity (eq. 2)},
+  read    = {2026-12-29: the single-locus estimate 2n(1 - sum x^2)/(2n - 1), for n diploid individuals, (eq. 2), and its mean over loci (eq. 3): as coded},
+  held    = {Publisher's PDF},
+  file    = {literature/583.pdf}
+}
+
+@article{wright1931,
+  author  = {Wright, Sewall},
+  title   = {Evolution in {Mendelian} populations},
+  journal = {Genetics},
+  year    = {1931},
+  volume  = {16},
+  number  = {2},
+  pages   = {97--159},
+  doi     = {10.1093/genetics/16.2.97},
+  citedfor = {simulate/wright_fisher.py: the Beta distribution of founder frequencies with migration (p. 126), and the island model's F_ST (p. 128); not offered to users},
+  read    = {2026-12-29: the migration section (p. 126-128) only: gene frequencies among subgroups follow a Beta distribution with parameters 4Nm q and 4Nm(1 - q), and their variance is q(1 - q)/(4Nm + 1) (p. 128), so F\_ST = 1/(1 + 4Nm): as cited},
+  held    = {Publisher's PDF},
+  file    = {literature/97.pdf}
+}
+
+@book{ewens1979,
+  author    = {Ewens, Warren J.},
+  title     = {Mathematical Population Genetics},
+  publisher = {Springer-Verlag, Berlin},
+  year      = {1979},
+  citedfor  = {simulate/wright_fisher.py: named only because Fu credits it with essentially deriving the 1/i spectrum},
+  origin    = {credited by fu1995},
+  held      = {Not held or read. Details from fu1995's reference list}
+}
+
+@article{fu1995,
+  author  = {Fu, Yun-Xin},
+  title   = {Statistical properties of segregating sites},
+  journal = {Theoretical Population Biology},
+  year    = {1995},
+  volume  = {48},
+  number  = {2},
+  pages   = {172--197},
+  doi     = {10.1006/tpbi.1995.1025},
+  citedfor = {simulate/wright_fisher.py: founders' allele counts in proportion to 1/i (eq. 1, with n = 2N)},
+  read    = {2026-12-29: p. 172-180: the expected number of mutations carried by i of n sequences is theta/i under the neutral Wright-Fisher model (eq. 1): as cited. Fu credits Ewens 1979 with essentially deriving it},
+  held    = {Publisher's PDF (scan)},
+  file    = {literature/fu1995.pdf}
+}
+
+@article{balding1995,
+  author  = {Balding, David J. and Nichols, Richard A.},
+  title   = {A method for quantifying differentiation between populations at multi-allelic loci and its implications for investigating identity and paternity},
+  journal = {Genetica},
+  year    = {1995},
+  volume  = {96},
+  number  = {1-2},
+  pages   = {3--12},
+  doi     = {10.1007/BF01441146},
+  citedfor = {simulate/wright_fisher.py: Wright's distribution of founder frequencies in terms of F_ST (eq. 8); not offered to users},
+  read    = {2026-12-29: p. 3-9: the moments of subpopulation frequencies (eq. 8) are those of a Dirichlet with parameters theta p\_i, theta = (1 - F)/F: for two alleles the Beta that is coded. Their eq. 9 prints theta p\_i - 1, the exponents of the density, not its parameters},
+  held    = {Publisher's PDF},
+  file    = {literature/balding1995.pdf}
+}
+
+@article{weir1979,
+  author  = {Weir, Bruce S.},
+  title   = {Inferences about linkage disequilibrium},
+  journal = {Biometrics},
+  year    = {1979},
+  volume  = {35},
+  number  = {1},
+  pages   = {235--254},
+  doi     = {10.2307/2529947},
+  citedfor = {estimators/ldne.py: the correlation from Burrows' composite measure (section 7) and the S/(S - 1) factor (section 5.2)},
+  read    = {2026-12-29: the composite measure is Burrows's, with unbiased estimate N/(N - 1) times the raw one (section 5.2, p. 241); its correlation, with Hardy-Weinberg departures in the denominator, is the correlation of an individual's allele counts at the two loci (section 7, p. 250): as cited},
+  held    = {JSTOR PDF},
+  file    = {literature/weir1979.pdf}
+}
+
+@article{cook2006,
+  author  = {Cook, Samantha R. and Gelman, Andrew and Rubin, Donald B.},
+  title   = {Validation of software for {Bayesian} models using posterior quantiles},
+  journal = {Journal of Computational and Graphical Statistics},
+  year    = {2006},
+  volume  = {15},
+  number  = {3},
+  pages   = {675--692},
+  doi     = {10.1198/106186006X136976},
+  citedfor = {benchmark/metrics.py: posterior quantiles of the truth are uniform (theorem 1)},
+  read    = {2026-12-29: sections 1-2: theorem 1 (p. 677): with the truth drawn from the prior, its posterior quantile is Uniform(0, 1): as cited. Preferred to Talts et al. 2018, which credit this paper for it},
+  held    = {Authors' copy, from Gelman's site},
+  file    = {literature/cook2006.pdf}
+}
+
+@article{haldane1919,
+  author  = {Haldane, J. B. S.},
+  title   = {The combination of linkage values, and the calculation of distances between the loci of linked factors},
+  journal = {Journal of Genetics},
+  year    = {1919},
+  volume  = {8},
+  number  = {4},
+  pages   = {299--309},
+  citedfor = {nets/model.py: the map function (eq. 3), crossovers without interference;
+              simulate/linkage.py: the map function (eq. 3), crossovers without interference},
+  read    = {2026-12-29: recombination y = (1 - exp(-2x))/2 (eq. 3), from a Poisson number of crossovers in a length x (eq. 4): as cited. Haldane himself preferred an empirical curve, since real chromosomes show interference},
+  held    = {Scan; no DOI found for the original},
+  file    = {literature/haldane1919.pdf}
+}
+
+@article{hill1972,
+  author  = {Hill, William G.},
+  title   = {Effective size of populations with overlapping generations},
+  journal = {Theoretical Population Biology},
+  year    = {1972},
+  volume  = {3},
+  number  = {3},
+  pages   = {278--289},
+  doi     = {10.1016/0040-5809(72)90004-4},
+  read    = {2026-12-29: Ne = 4 N L/(2 + Vk) with N newborns entering per year (eq. 15); eq. 16 is the same with adults. A formula in newborns is eq. 15, not eq. 16},
+  origin  = {not cited},
+  held    = {Not cited here: the formula for the truth of age-structured simulations, whose simulator is not in this package; to cite if it is added},
+  file    = {literature/hill1972.pdf}
+}
+
+@article{patterson2006,
+  author  = {Patterson, Nick and Price, Alkes L. and Reich, David},
+  title   = {Population structure and eigenanalysis},
+  journal = {PLOS Genetics},
+  year    = {2006},
+  volume  = {2},
+  number  = {12},
+  pages   = {e190},
+  doi     = {10.1371/journal.pgen.0020190},
+  citedfor = {nets/model.py: context: eigenvalues above sampling noise show structure; theirs is population structure, ours relatedness},
+  read    = {2026-12-29: p. 2074-2080: eigenvalues of XX'/n of standardised genotypes; the large ones show nonrandom structure and the rest sampling noise. About population structure, not close relatives, as the comment says; they test the largest with Tracy-Widom, which our code does not},
+  file    = {literature/patterson2006.pdf}
+}
+
+@article{nelson2020,
+  author  = {Nelson, Dominic and Kelleher, Jerome and Ragsdale, Aaron P. and Moreau, Claudia and McVean, Gil and Gravel, Simon},
+  title   = {Accounting for long-range correlations in genome-wide simulations of large cohorts},
+  journal = {PLOS Genetics},
+  year    = {2020},
+  volume  = {16},
+  number  = {5},
+  pages   = {e1008619},
+  doi     = {10.1371/journal.pgen.1008619},
+  citedfor = {simulate/linkage.py: discrete-time Wright-Fisher for recent generations, then the coalescent},
+  read    = {2026-12-29: adds that model to msprime and proposes the hybrid, with the example of 100 or 1000 Wright-Fisher generations (ours is 200): as cited},
+  file    = {literature/nelson2020.pdf}
+}
+
+@article{baumdicker2022,
+  author  = {Baumdicker, Franz and Bisschop, Gertjan and Goldstein, Daniel and Gower, Graham and Ragsdale, Aaron P. and Tsambos, Georgia and Zhu, Sha and Eldon, Bjarki and Ellerman, E. Castedo and Galloway, Jared G. and Gladstein, Ariella L. and Gorjanc, Gregor and Guo, Bing and Jeffery, Ben and Kretzschumar, Warren W. and Lohse, Konrad and Matschiner, Michael and Nelson, Dominic and Pope, Nathaniel S. and Quinto-Cort{\'e}s, Consuelo D. and Rodrigues, Murillo F. and Saunack, Kumar and Sellinger, Thibaut and Thornton, Kevin and van Kemenade, Hugo and Wohns, Anthony W. and Wong, Yan and Gravel, Simon and Kern, Andrew D. and Koskela, Jere and Ralph, Peter L. and Kelleher, Jerome},
+  title   = {Efficient ancestry and mutation simulation with msprime 1.0},
+  journal = {Genetics},
+  year    = {2022},
+  volume  = {220},
+  number  = {3},
+  pages   = {iyab229},
+  doi     = {10.1093/genetics/iyab229},
+  citedfor = {simulate/linkage.py: the msprime program only: it does not describe the fixed-pedigree model;
+              simulate/microsat.py: the msprime program only: it does not describe the microsatellite models},
+  read    = {2026-12-29: the parts on the discrete-time Wright-Fisher model, hybrid simulations, recapitation and mutation models. It does not describe the fixed-pedigree model, and says microsatellite models are still to be added, so it is cited for the program only},
+  file    = {literature/baumdicker2022.pdf}
+}
+
+@inproceedings{papamakarios2016,
+  author    = {Papamakarios, George and Murray, Iain},
+  title     = {Fast epsilon-free inference of simulation models with {Bayesian} conditional density estimation},
+  booktitle = {Advances in Neural Information Processing Systems 29},
+  year      = {2016},
+  citedfor = {__init__.py: neural posterior estimation;
+              nets/model.py: why the loss gives the posterior (proposition 1)},
+  read    = {2026-12-29: sections 1-2.4: maximising the density a network gives the true parameters of simulated data gives the posterior when they are drawn from the prior (proposition 1), with a mixture density network: as cited. Our training has no later rounds with other proposals},
+  file      = {literature/papamakarios2016.pdf}
+}
+
+@techreport{bishop1994,
+  author      = {Bishop, Christopher M.},
+  title       = {Mixture density networks},
+  institution = {Neural Computing Research Group, Aston University},
+  number      = {NCRG/94/004},
+  year        = {1994},
+  citedfor = {nets/mixture.py: the network's output, a mixture of normals;
+              nets/model.py: the network's output, a mixture of normals},
+  read    = {2026-12-29: softmax weights (eq. 25), exponential of the output for the standard deviations (eq. 26), means as they are (eq. 27), trained on the negative log density (eq. 29): as coded, except that we also bound the log standard deviations},
+  file        = {literature/bishop1994.pdf}
+}
+
+@inproceedings{zaheer2017,
+  author    = {Zaheer, Manzil and Kottur, Satwik and Ravanbakhsh, Siamak and P{\'o}czos, Barnab{\'a}s and Salakhutdinov, Ruslan and Smola, Alexander J.},
+  title     = {Deep sets},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  year      = {2017},
+  citedfor = {nets/model.py: pooling over loci; ours uses the mean and maximum, not the sum},
+  read    = {2026-12-29: sections 1-3: encode each member, add up, and pass the sum on (theorem 2); ours pools by mean and maximum, as the comment says},
+  held    = {arXiv version 3},
+  file      = {literature/zaheer2017.pdf}
+}
+
+@inproceedings{loshchilov2019,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled weight decay regularization},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2019},
+  citedfor = {train/loop.py: the AdamW optimiser},
+  read    = {2026-12-29: sections 1-2: weight decay applied apart from the gradient step (algorithm 2), which PyTorch's AdamW does: as cited},
+  held    = {arXiv version 3},
+  file      = {literature/loshchilov2019.pdf}
+}
+
+@misc{ba2016,
+  author = {Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.},
+  title  = {Layer normalization},
+  year   = {2016},
+  eprint = {1607.06450},
+  archivePrefix = {arXiv},
+  citedfor = {nets/model.py: layer normalisation},
+  read    = {2026-12-29: sections 1-3: each case's activations in a layer are centred and scaled, then given a learned gain and bias: as PyTorch's LayerNorm does},
+  file   = {literature/ba2016.pdf}
+}
+
+@article{elfwing2018,
+  author  = {Elfwing, Stefan and Uchibe, Eiji and Doya, Kenji},
+  title   = {Sigmoid-weighted linear units for neural network function approximation in reinforcement learning},
+  journal = {Neural Networks},
+  year    = {2018},
+  volume  = {107},
+  pages   = {3--11},
+  doi     = {10.1016/j.neunet.2017.12.012},
+  read    = {2026-12-29: abstract and section 2.2: z times the sigmoid of z (eq. 9): as cited},
+  origin  = {not cited},
+  held    = {No longer cited (hendrycks2016 introduced the SiLU). arXiv version 3},
+  file    = {literature/elfwing2018.pdf}
+}
+
+@inproceedings{pascanu2013,
+  author    = {Pascanu, Razvan and Mikolov, Tomas and Bengio, Yoshua},
+  title     = {On the difficulty of training recurrent neural networks},
+  booktitle = {Proceedings of the 30th International Conference on Machine Learning},
+  year      = {2013},
+  series    = {JMLR: W\&CP},
+  volume    = {28},
+  pages     = {1310--1318},
+  citedfor = {train/loop.py: clipping the norm of the gradient},
+  read    = {2026-12-29: section 3.2, algorithm 1: a gradient whose norm passes a threshold is rescaled to it, as PyTorch's clip\_grad\_norm\_ does: as cited},
+  file      = {literature/pascanu2013.pdf}
+}
+@misc{hendrycks2016,
+  author = {Hendrycks, Dan and Gimpel, Kevin},
+  title  = {{Gaussian} error linear units ({GELUs})},
+  year   = {2016},
+  eprint = {1606.08415},
+  archivePrefix = {arXiv},
+  citedfor = {nets/model.py: the SiLU activation, which it introduced},
+  read    = {2026-12-29: abstract, the SiLU passage and appendix B: introduces and names the Sigmoid Linear Unit, x times the sigmoid of x, before elfwing2018, as PyTorch's documentation says: as cited},
+  held    = {arXiv, latest version},
+  file   = {literature/hendrycks2016.pdf}
+}
