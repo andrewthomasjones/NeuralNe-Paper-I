@@ -36,7 +36,7 @@ if (length(missing_pkgs2) > 0) {
   pak::pkg_install(pkgs2)
 }
 
-NeuralNe::install_neuralne(version = "0.1.0a1", ask = FALSE)
+NeuralNe::install_neuralne(ask = FALSE)
 ```
 
 
@@ -101,6 +101,13 @@ df <- as.data.frame(estimates)
 
 ggplot2::ggplot(df, ggplot2::aes(x = dataset, y = estimate , ymin = lower_95 , ymax = upper_95 )) + ggplot2::geom_point(colour = "navy") + ggplot2::geom_errorbar(width= 0.1, colour = "navy") + ggplot2::theme_minimal() + 
   ggplot2::coord_cartesian(ylim = c(0, 200)) +  ggplot2::geom_hline(yintercept =  100, colour = "darkgray",  linetype = "dashed") + ggplot2::labs( y = bquote(N[e]), x="") 
+```
+```{r}
+#| label: test_plot2
+#| echo: false
+#| fig-cap: "Posterior for Simple example with Ne=100, S=50, L=200 (SNPs)"
+
+plot(estimates)
 ```
 
 compare with OneSamp and LDNe
