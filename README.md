@@ -54,9 +54,10 @@ missing data, founder freqencies, sample size ranges,
 
     ℹ example.gen: simulating.
     ℹ example.gen: training.
-    ✔ example.gen: trained in 10 min 2 s (2089 steps).
+    ✔ example.gen: trained in 10 min 2 s (1846 steps; kept the best network, loss
+      0.439).
 
-    Warning in NeuralNe::estimate_ne("example.gen", max_time = 600): example.gen: training reached max_time while it was still improving: the
+    Warning in NeuralNe::estimate_ne(): example.gen: training reached max_time while it was still improving: the
     estimate may be less precise than it could be, so allow more
 
 ![Simple example with Ne=100, S=50, L=200
