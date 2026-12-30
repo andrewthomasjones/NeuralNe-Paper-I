@@ -45,6 +45,7 @@ jobs:
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add README.md draft_paper.pdf
+          git add README.md draft_paper.pdf 
+          git add figures/
           if [ -d "README_files" ]; then git add README_files/; fi
           git diff --staged --quiet || (git commit -m "Render README.md and draft_paper.pdf [skip ci]" && git push)
