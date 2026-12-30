@@ -34,10 +34,11 @@ jobs:
       - name: Render paper.qmd
         run: quarto render paper.qmd
 
-      - name: Commit and push updated README.md
+     - name: Commit and push updated outputs
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add README.md README_files/
-          git diff --staged --quiet || (git commit -m "Render README.md [skip ci]" && git push)
+          git add README.md draft_paper.pdf
+          [ -d "README_files" ] && git add README_files/
+          git diff --staged --quiet || (git commit -m "Render README.md and draft_paper.pdf [skip ci]" && git push)
 
