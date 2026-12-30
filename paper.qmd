@@ -1,0 +1,119 @@
+---
+title: "Neural posterior estimation of contemporary genetic effective population size ($N_{e}$)"
+author: Andrew T. Jones
+date: December 2026
+bibliography: references.bib
+nocite: "@*"
+format: 
+  gfm:
+    output-file: "README.md"
+knitr:
+  opts_chunk:
+    fig.path: "figures/"
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+#CRAN
+pkgs <- c("tidyverse", "ggplot2", "gt")
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+
+if (length(missing_pkgs) > 0) {
+  install.packages(missing_pkgs, repos = "https://r-project.org")
+}
+
+#LATEST VERSION OF NeuralNe
+pkgs2 <- c("andrewthomasjones/neuralne")
+missing_pkgs2 <- pkgs2[!vapply(pkgs2, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs2) > 0) {
+  pak::pkg_install(pkgs2)
+}
+
+
+```
+
+# Neural posterior estimation of contemporary genetic effective population size ($N_{e}$)
+
+**Andrew T. Jones**
+
+December 2026
+
+## Introduction
+
+Ne background and why this is needed
+
+explain roughly how NPE works
+
+## Methods
+
+### Neural Network Designs
+
+#### Single Sample
+
+overview
+
+nice diagram (mermaid?)
+
+#### Multiple Samples
+
+Plan I
+
+Plan II
+
+Just leave off cross sample relatedness
+
+where differs from single sample
+
+nice diagram mermaid?
+
+### Training Simulations
+
+#### Unlinked Loci
+
+#### Linked Loci
+
+#### Priors
+
+#### Nuisance Parameters
+
+missing data, founder freqencies, sample size ranges,
+
+### Simulated Test Populations
+
+### Estimates and Comparisons with other methods
+
+## Results
+
+### Neural Network Training and Performance
+
+### Simulated Single Sample Data
+
+compare with OneSamp and LDNe
+
+### Simulated Multiple Sample Data
+
+Compare with temporal and ComboNe
+
+### Example with real data
+
+island foxes?
+
+## Discussion
+
+limitations
+
+how to install software
+
+potential to make simulations more complicated age structure etc
+
+cliffhanger for paper II
+
+## Acknowledgments
+
+Probably need to mention AI help with writing software, will say in the git repo anyway but should also be maximally transparent.
+
+References is just everthing in the bib file for now.
+
+## References
