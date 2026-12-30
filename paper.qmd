@@ -98,11 +98,14 @@ missing data, founder freqencies, sample size ranges,
 ```{r}
 #| label: test_plot
 #| echo: false
-#| fig-cap: "Simple example"
+#| fig-cap: "Simple example with Ne=100, S=50, L=200 (SNPs)"
 
-NeuralNe::estimate_ne("xc.gen", max_time = 600)
+estimates <- NeuralNe::estimate_ne("example.gen", max_time = 600)
 
-ggplot2::
+df <- as.data.frame(estimates)
+
+ggplot2::ggplot(df, ggplot2::aes(x = dataset, y = estimate , ymin = lower_95 , ymax = upper_95 )) + ggplot2::geom_point(colour = "navy") + ggplot2::geom_errorbar(width= 0.1, colour = "navy") + ggplot2::theme_minimal() + 
+  ggplot2::coord_cartesian(ylim = c(0, 200)) +  ggplot2::geom_hline(yintercept =  100, colour = "darkgray",  linetype = "dashed") + ggplot2::labs( y = bquote(N[e]), x="") 
 ```
 
 compare with OneSamp and LDNe
