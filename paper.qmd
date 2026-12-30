@@ -39,11 +39,6 @@ if (length(missing_pkgs2) > 0) {
 NeuralNe::install_neuralne(version = "0.1.0a1", ask = FALSE)
 ```
 
-# Neural posterior estimation of contemporary genetic effective population size ($N_{e}$)
-
-**Andrew T. Jones**
-
-December 2026
 
 ## Introduction
 
