@@ -2,12 +2,6 @@
 Andrew T. Jones
 2026-12-01
 
-# Neural posterior estimation of contemporary genetic effective population size ($N_{e}$)
-
-**Andrew T. Jones**
-
-December 2026
-
 ## Introduction
 
 Ne background and why this is needed
@@ -57,6 +51,16 @@ missing data, founder freqencies, sample size ranges,
 ### Neural Network Training and Performance
 
 ### Simulated Single Sample Data
+
+    ℹ example.gen: simulating.
+    ℹ example.gen: training.
+    ✔ example.gen: trained in 10 min 2 s (2089 steps).
+
+    Warning in NeuralNe::estimate_ne("example.gen", max_time = 600): example.gen: training reached max_time while it was still improving: the
+    estimate may be less precise than it could be, so allow more
+
+![Simple example with Ne=100, S=50, L=200
+(SNPs)](figures/test_plot-1.png)
 
 compare with OneSamp and LDNe
 
